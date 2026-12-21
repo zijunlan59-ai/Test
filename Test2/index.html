@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Personal Website</title>
+
+    <style>
+        .resume-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .resume-item {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .resume-item iframe {
+            width: 100%;
+            height: 800px;
+            border: 1px solid #cccccc;
+        }
+
+        @media (max-width: 768px) {
+            .resume-container {
+                flex-direction: column;
+            }
+        }
+
+        body {
+            background-color: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #334155;
+            margin: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #142d4e;
+            font-size: 42px;
+        }
+
+        h2 {
+            color: #142d4e;
+            text-align: center;
+        }
+
+        h3 {
+            color: #142d4e;
+        }
+        
+        .resume-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .resume-item a {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .resume-item a:hover {
+            background-color: #142d4e;
+            transform: translateY(-2px);
+        }
+
+
+
+
+        /* General section style */
+        .info-section {
+            background-color: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-section h2 {
+            text-align: left;
+            color: #142d4e;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 12px;
+        }
+
+        .info-section p {
+            line-height: 1.8;
+        }
+
+        /* Skills section */
+        .skill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-item {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .skill-item:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+
+        #skills h3 {
+            text-align: left;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        #skills .skill-container {
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+
+        /* Projects section */
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .project-item {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .project-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+
+
+
+        /* Project card layout */
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            align-items: start;
+        }
+
+        .project-item {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #2563eb;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        /* Project number */
+        .project-number {
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Project date */
+        .project-date {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Technology tags */
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .project-tag {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        /* Learn More button */
+        .project-details summary {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            list-style: none;
+            transition: 0.3s;
+        }
+
+        .project-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .project-details summary:hover {
+            background-color: #142d4e;
+        }
+
+        /* Change button text when expanded */
+        .project-details .less-text {
+            display: none;
+        }
+
+        .project-details[open] .more-text {
+            display: none;
+        }
+
+        .project-details[open] .less-text {
+            display: inline;
+        }
+
+        /* Expanded content */
+        .project-content {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .project-content h4 {
+            color: #142d4e;
+            margin-bottom: 5px;
+        }
+
+
+
+
+
+        /* Mobile layout */
+        @media (max-width: 768px) {
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+/* Contact footer */
+.contact-section {
+    background-color: #142d4e;
+    color: white;
+    padding: 40px 30px 20px;
+    margin-top: 40px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    color: white;
+    font-size: 30px;
+}
+
+.contact-intro {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+/* Contact card layout */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Individual contact card */
+.contact-item {
+    background-color: #203d60;
+    padding: 25px 15px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    background-color: #2d5078;
+    transform: translateY(-4px);
+}
+
+.contact-item h3 {
+    color: white;
+    margin: 12px 0;
+}
+
+.contact-icon {
+    font-size: 28px;
+}
+
+/* Contact links */
+.contact-item a {
+    color: #bfdbfe;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Copyright */
+.footer-bottom {
+    border-top: 1px solid #49617d;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+    .contact-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Page layout */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 5px;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #142d4e;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Website name */
+.nav-brand {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: #356497;
+    color: white;
+}
+
+/* Welcome section */
+.hero-section {
+    background: linear-gradient(
+        135deg, #142d4e, #356497
+    );
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-section h1 {
+    color: white;
+    font-size: 46px;
+    margin: 0 0 20px;
+}
+
+.hero-section p {
+    color: #cbd5e1;
+    font-size: 20px;
+}
+
+/* Welcome buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.hero-buttons a {
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid #bfdbfe;
+    transition: 0.3s;
+}
+
+.hero-buttons .primary-button {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.hero-buttons a:hover {
+    background-color: #1e40af;
+    transform: translateY(-3px);
+}
+
+/* Main content spacing */
+main {
+    padding: 0 30px;
+}
+
+/* Full-width footer */
+.contact-section {
+    border-radius: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        position: static;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .hero-section {
+        padding: 50px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+
+    main {
+        padding: 0 15px;
+    }
+
+    html {
+        scroll-padding-top: 15px;
+    }
+}
+
+
+
+
+    </style>
+
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body>
+
+
+    <nav class="navbar">
+
+        <a class="nav-brand" href="#home">
+            Your Name
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+    
+            <a href="#about">About</a>
+    
+            <a href="#skills">Skills</a>
+
+            <a href="#projects">Projects</a>
+
+            <a href="#resumes">Resumes</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </nav>
+
+
+
+    <header class="hero-section" id="home">
+
+        <h1>Welcome to My Website</h1>
+
+        <p>My Personal Portfolio</p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="primary-button">
+                View Projects
+            </a>
+
+            <a href="#contact">
+                Contact Me
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <section class="info-section" id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            I am a Computer Science student at Auburn University with interests in cybersecurity, computer networks, and network defense. Now have some experience in digital forensics, incident response, and network traffic analysis.
+        </p>
+
+        <p>
+            This website presents my technical skills, academic projects, and original resume.
+        </p>
+
+    </section>
+
+
+    <section class="info-section" id="skills">
+
+        <h2>Technical Skills</h2>
+        
+
+        <h4>Language:</h4>
+        <div class="skill-container">
+            <span class="skill-item">Python</span>
+        </div>
+
+
+        <h4>System:</h4>
+        <div class="skill-container">
+            <span class="skill-item">Linux</span>
+            <span class="skill-item">Window</span>
+        </div>
+
+
+        <h4>Tool:</h4>
+        <div class="skill-container">
+            <span class="skill-item">Wireshark</span>
+            <span class="skill-item">Kali Linux</span>
+            <span class="skill-item">steg</span>
+            <span class="skill-item">ImageMagick</span>
+            <span class="skill-item">grep</span><br><br>
+         </div>
+
+
+        <h4>Others:</h4>
+        <div class="skill-container">
+            <span class="skill-item">UML Modeling</span>
+            <span class="skill-item">Software Requirements Specification (SRS)</span><br><br>
+        </div>
+
+    </section>
+
+
+
+
+
+    <section class="info-section" id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="project-container">
+
+            <!-- Project 1 -->
+            <div class="project-item">
+
+                <span class="project-number">DIGITAL FORENSICS & INCIDENT RESPONSE</span>
+
+                <h3>Digital Forensics and Incident Response Project</h3>
+
+                <span class="project-number">Individual Project</span>
+
+                <p class="project-date">
+                    January 2026 – April 2026
+                </p>
+
+                <p>
+                    Conducted digital forensic investigations involving file system analysis, network traffic analysis, steganography detection, and artifact extraction within Kali Linux.
+                </p>
+
+                <div class="project-tags">
+                    <span class="project-tag">Kali Linux</span>
+                    <span class="project-tag">Wireshark</span>
+                    <span class="project-tag">FAT16</span>
+                    <span class="project-tag">NTFS</span>
+                    <span class="project-tag">ImageMagick</span>
+                    <span class="project-tag">grep</span>
+                    <span class="project-tag">steg</span>
+                </div>
+
+                <details class="project-details">
+
+                    <summary>
+                        <span class="more-text">Learn More &#9662;</span>
+                        <span class="less-text">Show Less &#9652;</span>
+                    </summary>
+
+                    <div class="project-content">
+
+                        <h4>File System Forensics</h4>
+                        <p>Analyzed FAT16 and NTFS file systems, recovered deleted files, and examined storage structures using CLI-based forensic tools.</p>
+
+                        <h4>Network Traffic Analysis</h4>
+                        <p>Used Wireshark to identify suspicious network activity, reconstruct session flows, and extract transmitted files.</p>
+
+                        <h4>Steganography Detection</h4>
+                        <p>Applied steganography detection techniques and command-line utilities to inspect image payloads and parse concatenated file structures.</p>
+
+                        <h4>Artifact Extraction</h4>
+                        <p>Conducted artifact extraction and structural analysis across PDF files, ZIP files, and memory dumps to support forensic investigations.</p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+
+            <!-- Project 2 -->
+            <div class="project-item">
+
+                <span class="project-number">SOFTWARE ENGINEERING</span>
+
+                <h3>Requirements Engineering and System Modeling</h3>
+
+                <span class="project-number">Team Project</span>
+
+                <p class="project-date">
+                    November 2025 – December 2025
+                </p>
+
+
+                <p>
+                    Developed software requirements specifications and UML models for a multi-module system, translating business scenarios into structured system specifications.
+                </p>
+
+                <div class="project-tags">
+                    <span class="project-tag">SRS</span>
+                    <span class="project-tag">UML</span>
+                    <span class="project-tag">Use Case</span>
+                    <span class="project-tag">Class Diagram</span>
+                    <span class="project-tag">Sequence Diagram</span>
+                </div>
+
+                <details class="project-details">
+
+                    <summary>
+                        <span class="more-text">Learn More &#9662;</span>
+                        <span class="less-text">Show Less &#9652;</span>
+                    </summary>
+
+                    <div class="project-content">
+
+                        <h4>Requirements Engineering</h4>
+                        <p>Authored a comprehensive Software Requirements Specification (SRS), defining functional and non-functional requirements, including usability, reliability, and performance.</p>
+
+                        <h4>System Modeling</h4>
+                        <p>Designed Use Case, Class, and Sequence diagrams with precise preconditions and postconditions.</p>
+
+                        <h4>Team Collaboration</h4>
+                        <p>Collaborated within a team-based development workflow to establish system architecture and modeling standards.</p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <h2 id="resumes" style="text-align: center;">My Resumes</h2>
+
+    <div class="resume-container">
+
+        <div class="resume-item">
+            <h3>Resume 1</h3>
+
+            <iframe src="resumes/careers (new).pdf"
+                    title="Resume 1"></iframe>
+
+            <p>
+                <a href="resumes/careers (new).pdf" download>
+                    Download Resume 1
+                </a>
+            </p>
+        </div>
+
+        <div class="resume-item">
+            <h3>Resume 2</h3>
+
+            <iframe src="resumes/Lan-Resume.pdf"
+                    title="Resume 2"></iframe>
+
+            <p>
+                <a href="resumes/Lan-Resume.pdf" download>
+                    Download Resume 2
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+<footer class="contact-section" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p class="contact-intro">
+        Feel free to contact me for professional opportunities.
+    </p>
+
+    <div class="contact-container">
+
+        <!-- Email -->
+        <div class="contact-item">
+            <span class="contact-icon">&#9993;</span>
+
+            <h3>Email</h3>
+
+            <a href="mailto:yourname@example.com">
+                yourname@example.com
+            </a>
+        </div>
+
+        <!-- Phone -->
+        <div class="contact-item">
+            <span class="contact-icon">&#9742;</span>
+
+            <h3>Phone</h3>
+
+            <a href="tel:+10000000000">
+                +1 (XXX) XXX-XXXX
+            </a>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="contact-item">
+            <span class="contact-icon">in</span>
+
+            <h3>LinkedIn</h3>
+
+            <a href="https://www.linkedin.com/in/your-profile/"
+               target="_blank"
+               rel="noopener noreferrer">
+                View My Profile
+            </a>
+        </div>
+
+        <!-- GitHub -->
+        <div class="contact-item">
+            <span class="contact-icon">&lt;/&gt;</span>
+
+            <h3>GitHub</h3>
+
+            <a href="https://github.com/your-username"
+               target="_blank"
+               rel="noopener noreferrer">
+                View My GitHub
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 Your Name. All rights reserved.
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>
